@@ -8,19 +8,12 @@ Dieses Repository dokumentiert standardisierte Windows-Softwarepakete auf Basis 
 | :--- | :--- | :--- | :--- | :--- |
 | **7-Zip** | 26.06 | x64 | MSI | Getestet auf Windows 11 Pro (VM) |
 
-## Architektur & Best Practices
-
-- **Framework:** PowerShell App Deployment Toolkit (PSADT v4.1.8)
-- **Phasen-Modell:** Saubere Trennung von Pre-Install (Prozesspruefung & User-Deferral), Install (Silent MSI Execution) und Post-Install sowie vollstaendigem Uninstall-Workflow.
-- **Repository-Hygiene:** Binaerdateien (*.msi, *.exe, *.msix) sind ueber .gitignore ausgeschlossen und werden bei Bedarf direkt im jeweiligen Files-Verzeichnis hinterlegt.
-- **Logging:** Automatisierte Log-Ausgabe unter C:\Windows\Logs\Software\ mit standardisierter Exit-Code-Verarbeitung (0, 1641, 3010).
-
 ## Intune Win32 App Konfiguration (Beispiel: 7-Zip)
 
 - **Install Command:** `Invoke-AppDeployToolkit.exe -DeploymentType Install -DeployMode Silent`
 - **Uninstall Command:** `Invoke-AppDeployToolkit.exe -DeploymentType Uninstall -DeployMode Silent`
 - **Install Behavior:** `System`
-- **Detection Rule (Datei):** Pfad `C:\Program Files\7-Zip` | Datei `7zFM.exe` (Datei oder Ordner vorhanden)
+- **Detection Rule (Datei):** Pfad `C:\Program Files\7-Zip` | Datei `7zFM.exe`
 
 ## Lokaler Test-Workflow (Lab-VM)
 
@@ -30,5 +23,4 @@ Dieses Repository dokumentiert standardisierte Windows-Softwarepakete auf Basis 
 
 ---
 
-**Autor:** Nermin Kamber  
-**Fokus:** IT Support / Modern Workplace & Endpoint Engineering (Intune, PowerShell, PSADT)
+**Autor:** Nermin Kamber | **Fokus:** Modern Workplace & Endpoint Engineering (Intune, PowerShell, PSADT)
